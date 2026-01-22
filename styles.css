@@ -1,0 +1,247 @@
+/* CSS para CV Ultra-ATS de Diego Sánchez León */
+
+/* Reset y Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #202124;
+    --secondary-color: #5f6368;
+    --accent-color: #1a73e8;
+    --bg-color: #ffffff;
+    --text-color: #202124;
+    --border-color: #dadce0;
+    --font-main: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    font-family: var(--font-main);
+    line-height: 1.5;
+    color: var(--text-color);
+    background-color: #f8f9fa;
+    padding: 2rem 1rem;
+}
+
+/* Botones de Acción */
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #1765cc;
+}
+
+.btn-secondary {
+    background-color: #fff;
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background-color: #f1f3f4;
+}
+
+/* Contenedor Principal (1 Columna ATS) */
+.cv-container, .cv-header {
+    max-width: 800px; /* Ancho ideal para lectura y ATS */
+    margin: 0 auto;
+    background-color: var(--bg-color);
+    padding: 2.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    border-radius: 8px;
+}
+
+.cv-header {
+    margin-bottom: 1rem;
+    text-align: center;
+    border-bottom: 2px solid var(--accent-color);
+    border-radius: 8px 8px 0 0;
+}
+
+.cv-container {
+    border-radius: 0 0 8px 8px;
+}
+
+/* Tipografía */
+h1 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--accent-color);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.contact-info {
+    font-size: 0.95rem;
+    color: var(--secondary-color);
+}
+
+.contact-info a {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+h2 {
+    font-size: 1.2rem;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border-color);
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.25rem;
+    letter-spacing: 0.05em;
+}
+
+h3 {
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    margin-bottom: 0.25rem;
+}
+
+/* Listas y Párrafos */
+p {
+    margin-bottom: 1rem;
+    color: var(--text-color);
+    text-align: justify;
+}
+
+ul {
+    margin-left: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+li {
+    margin-bottom: 0.4rem;
+}
+
+/* Secciones Específicas */
+.job {
+    margin-bottom: 2rem;
+}
+
+.job p {
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.job ul {
+    margin-top: 0.5rem;
+}
+
+.copy-btn {
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    padding: 0;
+}
+
+.copy-btn:hover span {
+    text-decoration: underline;
+    color: var(--accent-color);
+}
+
+.feedback {
+    font-size: 0.75rem;
+    color: #188038;
+    opacity: 0;
+    transition: opacity 0.3s;
+    margin-left: 0.5rem;
+    font-weight: bold;
+}
+
+.feedback.show {
+    opacity: 1;
+}
+
+/* Footer */
+.cv-footer {
+    text-align: center;
+    margin-top: 2rem;
+    color: var(--secondary-color);
+    font-size: 0.85rem;
+}
+
+/* Media Queries para Responsive */
+@media (max-width: 600px) {
+    body {
+        padding: 0;
+    }
+    .cv-container, .cv-header {
+        padding: 1.5rem;
+        border-radius: 0;
+        box-shadow: none;
+    }
+    h1 {
+        font-size: 1.8rem;
+    }
+    .subtitle {
+        font-size: 1rem;
+    }
+}
+
+/* ESTILOS DE IMPRESIÓN (CRÍTICO PARA PDF) */
+@media print {
+    body {
+        background-color: white;
+        padding: 0;
+    }
+    .cv-container, .cv-header {
+        width: 100%;
+        max-width: 100%;
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+    }
+    .no-print {
+        display: none !important;
+    }
+    h2 {
+        margin-top: 1.5rem;
+    }
+    /* Mostrar URLs en impresión para proyectos */
+    #proyectos a::after {
+        content: " (" attr(href) ")";
+        font-size: 0.8rem;
+        color: #555;
+    }
+    a {
+        text-decoration: none;
+        color: black;
+    }
+    @page {
+        margin: 1.5cm;
+    }
+}
